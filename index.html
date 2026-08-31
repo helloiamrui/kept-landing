@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Kept. Never lost.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A09;
+    --ink:#F2F0EA;
+    --ink-dim:#8A8A82;
+    --ink-faint:#4E4E48;
+    --line:#211F1C;
+    --accent:#005AFF;
+    --mono:'IBM Plex Mono', monospace;
+    --sans:'Archivo', -apple-system, sans-serif;
+    --wordmark:'Montserrat', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1280px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 32px;border-bottom:1px solid var(--line);}
+  .logo{display:flex;align-items:center;}
+  .nav-right{display:flex;align-items:center;gap:36px;}
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{font-size:13px;color:var(--ink-dim);transition:color .15s ease;}
+  .nav-links a:hover{color:var(--ink);}
+  .status-pill{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-dim);text-transform:uppercase;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(0,90,255,0.18);}
+
+  .hero{padding:120px 32px 90px;border-bottom:1px solid var(--line);}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:26px;display:block;}
+  h1{font-family:var(--sans);font-weight:600;font-size:clamp(40px, 6vw, 78px);line-height:1.03;letter-spacing:-0.03em;max-width:920px;}
+  h1 .accent{color:var(--accent);}
+  .hero-sub{margin-top:30px;max-width:480px;font-size:16px;line-height:1.6;color:var(--ink-dim);}
+  .hero-cta{margin-top:44px;display:flex;gap:16px;align-items:center;}
+  .btn-primary{background:var(--accent);color:var(--ink);font-size:14px;font-weight:600;padding:13px 22px;border-radius:2px;transition:opacity .15s ease;}
+  .btn-primary:hover{opacity:.85;}
+  .btn-ghost{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--ink-dim);text-transform:uppercase;border-bottom:1px solid var(--ink-faint);padding-bottom:2px;}
+  .btn-ghost:hover{color:var(--ink);border-color:var(--ink);}
+
+  /* SECTION HEAD: same lockup as the hero, one step down the scale */
+  .section-head{padding:84px 32px 46px;border-bottom:1px solid var(--line);}
+  .section-head .eyebrow{margin-bottom:18px;}
+  .section-head h2{font-family:var(--sans);font-weight:600;font-size:clamp(30px, 3.6vw, 46px);line-height:1.05;letter-spacing:-0.025em;}
+
+  /* FLOW ROWS */
+  .row{display:grid;grid-template-columns:64px 1fr 240px;align-items:center;gap:32px;padding:38px 32px;border-bottom:1px solid var(--line);transition:background .15s ease;}
+  .row:hover{background:#111110;}
+  .row-num{font-family:var(--mono);font-size:12px;color:var(--ink-faint);align-self:start;padding-top:6px;}
+  .row-title{font-size:28px;font-weight:500;letter-spacing:-0.02em;line-height:1.15;}
+  .row-desc{margin-top:10px;font-size:15px;color:var(--ink-dim);max-width:480px;line-height:1.55;}
+  .row-tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);}
+  .row-desc + .row-tag{margin-top:18px;}
+  .row-media{justify-self:end;}
+
+  /* FLOW LOOPS: screens use the Kept app's own tokens, because they are the app */
+  .kf,.kf *,.kf *::before,.kf *::after{box-sizing:border-box;}
+  .kf{
+    --s:.615;
+    --kf-neutral0:#ffffff;--kf-neutral100:#f2f4f8;--kf-neutral300:#d9dee8;
+    --kf-neutral500:#bac0c9;--kf-neutral700:#747a85;--kf-primary500:#005aff;
+    --kf-border:rgba(64,68,74,0.4);--kf-wash:rgba(64,68,74,0.1);--kf-scrim20:rgba(3,3,3,0.2);
+    --kf-mono:'IBM Plex Mono',monospace;--kf-sans:'Archivo',-apple-system,sans-serif;
+    --kf-ease:cubic-bezier(.2,.8,.2,1);--kf-loop:7s;
+    box-sizing:content-box;
+    width:calc(390px * var(--s));height:calc(390px * var(--s));
+    position:relative;background:#000;border:1px solid var(--line);
+    border-radius:calc(20px * var(--s));overflow:hidden;
+  }
+  .kf-screen{width:390px;height:390px;transform:scale(var(--s));transform-origin:0 0;position:absolute;top:0;left:0;display:flex;flex-direction:column;padding:21px 0 34px;}
+  .kf-main{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;}
+  .kf-main--stack{display:flex;flex-direction:column;}
+  .kf-fill{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;}
+  .kf-overline{font-family:var(--kf-mono);font-size:12px;line-height:12px;letter-spacing:.96px;text-transform:uppercase;color:var(--kf-neutral500);}
+  .kf-h3{font-family:var(--kf-sans);font-weight:500;font-size:18px;line-height:24px;color:var(--kf-neutral300);}
+  .kf-tag{font-family:var(--kf-mono);font-size:12px;line-height:12px;letter-spacing:.96px;text-transform:uppercase;color:var(--kf-neutral100);}
+  .kf-btn-label{font-family:var(--kf-sans);font-weight:600;font-size:14px;letter-spacing:.21px;text-transform:uppercase;}
+  .kf-ico{width:16px;height:16px;flex:none;}
+  .kf-card{display:flex;align-items:flex-start;gap:13px;padding:13px 21px;border-bottom:1px solid var(--kf-border);height:77px;background:#000;}
+  .kf-thumb{width:50px;height:50px;border-radius:3px;flex:none;position:relative;overflow:hidden;background:var(--kf-wash);}
+  .kf-thumb::after{content:'';position:absolute;inset:0;background:var(--kf-scrim20);}
+  .kf-thumb--sweater{background:url('https://images.unsplash.com/photo-1641938408545-7275681d674f?fm=jpg&q=70&w=200&auto=format&fit=crop&ixlib=rb-4.1.0') center/cover no-repeat,linear-gradient(140deg,#3d5a8a,#7190ff 45%,#22304d);}
+  .kf-thumb--read{background:url('https://images.unsplash.com/photo-1662740458576-a6ac7b53611e?fm=jpg&q=70&w=200&auto=format&fit=crop&ixlib=rb-4.1.0') center/cover no-repeat,linear-gradient(140deg,#6b4a3d,#c9a68a 45%,#3a2c24);}
+  .kf-thumb--flight{background:url('https://images.unsplash.com/photo-1610908933164-000f4c5e284e?fm=jpg&q=70&w=200&auto=format&fit=crop&ixlib=rb-4.1.0') center/cover no-repeat,linear-gradient(140deg,#5a5f6b,#bac0c9 40%,#3a3f47);}
+  .kf-body{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .kf-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+  .kf-plus{width:16px;height:16px;flex:none;opacity:.9;}
+  .kf-meta{display:flex;align-items:center;gap:8px;}
+  .kf-chip{background:var(--kf-neutral700);border-radius:2px;padding:3px 5px;}
+  .kf-domain{font-family:var(--kf-mono);font-size:12px;line-height:12px;letter-spacing:.96px;text-transform:uppercase;color:var(--kf-neutral500);}
+  .kf-date{padding:0 21px 13px;}
+  .kf-touchbar{display:flex;align-items:center;gap:21px;padding:0 21px;flex:none;}
+  .kf-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:13px 21px;border-radius:2px;}
+  .kf-btn--primary{background:var(--kf-primary500);}
+  .kf-btn--primary .kf-btn-label{color:var(--kf-neutral0);}
+
+  .kf-browser{padding:0 21px;display:flex;flex-direction:column;gap:13px;}
+  .kf-urlbar{display:flex;align-items:center;gap:8px;padding:13px;border-radius:2px;border:1px solid var(--kf-border);background:var(--kf-wash);animation:kf-press var(--kf-loop) linear infinite;}
+  .kf-url{font-family:var(--kf-mono);font-size:14px;line-height:18px;color:var(--kf-neutral300);position:relative;white-space:nowrap;}
+  .kf-url .kf-sel{position:absolute;inset:-3px;background:var(--kf-primary500);transform-origin:left center;transform:scaleX(0);opacity:.45;animation:kf-select var(--kf-loop) var(--kf-ease) infinite;}
+  .kf-lock{width:12px;height:12px;flex:none;opacity:.5;}
+  .kf-page{display:flex;flex-direction:column;gap:8px;padding-top:5px;}
+  .kf-hero{height:150px;border-radius:2px;background:url('https://images.unsplash.com/photo-1641938408545-7275681d674f?fm=jpg&q=70&w=700&auto=format&fit=crop&ixlib=rb-4.1.0') center/cover no-repeat,linear-gradient(140deg,#3d5a8a,#7190ff 45%,#22304d);}
+  .kf-line{height:8px;border-radius:2px;background:var(--kf-wash);}
+  .kf-line.w60{width:60%;} .kf-line.w40{width:40%;}
+  .kf-copied{position:absolute;left:21px;right:21px;bottom:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:13px;border-radius:2px;background:var(--kf-neutral700);opacity:0;transform:translateY(8px);animation:kf-toast var(--kf-loop) var(--kf-ease) infinite;}
+  @keyframes kf-select{0%,12%{transform:scaleX(0);opacity:.45;}26%{transform:scaleX(1);opacity:.45;}76%{transform:scaleX(1);opacity:.45;}86%,100%{transform:scaleX(1);opacity:0;}}
+  @keyframes kf-press{0%,28%{transform:scale(1);}32%{transform:scale(.985);}38%,100%{transform:scale(1);}}
+  @keyframes kf-toast{0%,32%{opacity:0;transform:translateY(8px);}42%{opacity:1;transform:translateY(0);}78%{opacity:1;transform:translateY(0);}88%,100%{opacity:0;transform:translateY(-4px);}}
+
+  .kf-stack{position:relative;}
+  .kf-existing{animation:kf-shift var(--kf-loop) var(--kf-ease) infinite;}
+  .kf-landing{position:absolute;top:0;left:0;right:0;opacity:0;transform:translateY(-14px);animation:kf-land var(--kf-loop) var(--kf-ease) infinite;}
+  .kf-ripple{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:var(--kf-neutral0);transform:scale(.2);opacity:0;pointer-events:none;animation:kf-ripple var(--kf-loop) var(--kf-ease) infinite;}
+  .kf-btn--tapped{position:relative;overflow:hidden;animation:kf-tap var(--kf-loop) var(--kf-ease) infinite;}
+  @keyframes kf-ripple{0%,26%{transform:scale(.2);opacity:0;}30%{transform:scale(.4);opacity:.35;}46%{transform:scale(3.4);opacity:0;}100%{transform:scale(3.4);opacity:0;}}
+  @keyframes kf-tap{0%,26%{transform:scale(1);}31%{transform:scale(.955);}40%,100%{transform:scale(1);}}
+  @keyframes kf-shift{0%,30%{transform:translateY(0);}46%{transform:translateY(77px);}84%{transform:translateY(77px);}96%,100%{transform:translateY(0);}}
+  @keyframes kf-land{0%,30%{opacity:0;transform:translateY(-14px);}46%{opacity:1;transform:translateY(0);}84%{opacity:1;transform:translateY(0);}94%,100%{opacity:0;transform:translateY(-14px);}}
+
+  .kf-find{padding:0 21px;display:flex;flex-direction:column;gap:13px;}
+  .kf-search{display:flex;align-items:center;gap:8px;border:1px solid var(--kf-neutral700);border-radius:2px;padding:13px 21px;}
+  .kf-query{font-family:var(--kf-mono);font-size:13px;line-height:18px;color:var(--kf-neutral0);white-space:nowrap;overflow:hidden;width:0;animation:kf-type var(--kf-loop) steps(25,end) infinite;}
+  .kf-caret{width:1.5px;height:16px;background:var(--kf-primary500);flex:none;animation:kf-blink .9s steps(1,end) infinite, kf-caret-hide var(--kf-loop) linear infinite;}
+  .kf-tagrow{display:flex;flex-wrap:wrap;gap:8px;padding-top:5px;}
+  .kf-tagpill{display:flex;align-items:center;gap:5px;border:1px solid var(--kf-neutral500);border-radius:2px;padding:3px 5px;opacity:0;animation:kf-tagpop var(--kf-loop) var(--kf-ease) infinite;}
+  .kf-tagpill:nth-child(1){animation-delay:0s;}
+  .kf-tagpill:nth-child(2){animation-delay:.10s;}
+  .kf-tagpill:nth-child(3){animation-delay:.20s;}
+  .kf-tagpill:nth-child(4){animation-delay:.30s;}
+  .kf-tagpill:nth-child(5){animation-delay:.40s;}
+  .kf-x{width:11px;height:11px;flex:none;opacity:.8;}
+  .kf-result{opacity:0;animation:kf-result var(--kf-loop) var(--kf-ease) infinite;}
+  .kf-result .kf-card{border-top:1px solid var(--kf-border);}
+  .kf-count-line{padding:0 21px 8px;opacity:0;animation:kf-result var(--kf-loop) var(--kf-ease) infinite;}
+  @keyframes kf-type{0%,4%{width:0;}34%{width:25ch;}86%{width:25ch;}93%,100%{width:0;}}
+  @keyframes kf-blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+  @keyframes kf-caret-hide{0%,86%{opacity:1;}88%,100%{opacity:0;}}
+  @keyframes kf-tagpop{0%,40%{opacity:0;transform:translateY(6px) scale(.94);}49%{opacity:1;transform:none;}84%{opacity:1;transform:none;}91%,100%{opacity:0;transform:translateY(6px) scale(.94);}}
+  @keyframes kf-result{0%,54%{opacity:0;transform:translateY(10px);}66%{opacity:1;transform:none;}84%{opacity:1;transform:none;}91%,100%{opacity:0;transform:translateY(10px);}}
+
+  @media (prefers-reduced-motion:reduce){
+    .kf *,.kf *::before,.kf *::after{animation:none !important;}
+    .kf-sel{transform:scaleX(1) !important;}
+    .kf-copied,.kf-landing,.kf-tagpill,.kf-result,.kf-count-line{opacity:1 !important;transform:none !important;}
+    .kf-existing{transform:translateY(77px) !important;}
+    .kf-query{width:25ch !important;}
+    .kf-ripple,.kf-caret{opacity:0 !important;}
+  }
+
+  /* CLOSING */
+  .closing{padding:110px 32px 70px;text-align:left;border-bottom:1px solid var(--line);}
+  .closing .lockup{font-family:var(--wordmark);font-weight:600;font-size:clamp(32px, 5vw, 56px);text-transform:lowercase;letter-spacing:-0.02em;line-height:1.1;}
+  .closing .lockup span{color:var(--ink-faint);}
+  .closing-sub{margin-top:20px;font-size:14px;color:var(--ink-dim);max-width:420px;}
+  .signup-form{margin-top:28px;display:flex;gap:12px;max-width:420px;}
+  .signup-input{flex:1;background:transparent;border:1px solid var(--ink-faint);color:var(--ink);font-family:var(--sans);font-size:14px;padding:12px 14px;border-radius:2px;outline:none;transition:border-color .15s ease;}
+  .signup-input::placeholder{color:var(--ink-faint);}
+  .signup-input:focus{border-color:var(--accent);}
+  .signup-form button{border:none;font-family:var(--sans);cursor:pointer;white-space:nowrap;}
+  .signup-form button:disabled{opacity:.6;cursor:default;}
+  .signup-status{margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--ink-dim);min-height:16px;}
+
+  footer{display:flex;justify-content:space-between;align-items:center;padding:24px 32px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--ink-faint);text-transform:uppercase;}
+  footer a{color:var(--ink-dim);}
+  footer a:hover{color:var(--accent);}
+
+  @media (max-width:980px){
+    .row{grid-template-columns:64px 1fr 200px;}
+    .row-title{font-size:24px;}
+    .kf{--s:.51;}
+  }
+  @media (max-width:760px){
+    .row{grid-template-columns:36px 1fr;row-gap:24px;}
+    .row-media{grid-column:2;justify-self:start;}
+    .kf{--s:.6;}
+    .nav-links{display:none;}
+  }
+
+  :focus-visible{outline:1px solid var(--accent);outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="logo">
+      <svg width="92" height="30" viewBox="0 0 46 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="15" height="15" rx="1" fill="#005AFF"/>
+        <path d="M4.5 11C4.22386 11 4 10.7761 4 10.5V4.5C4 4.22386 4.22386 4 4.5 4L11 4L7.33333 7.5L11 11L4.5 11Z" fill="white"/>
+        <path d="M20.972 11.5V3.268H22.316V7.372L26.24 3.268H27.896L24.728 6.58L27.98 11.5H26.396L23.816 7.528L22.316 8.908V11.5H20.972ZM31.1778 11.644C30.5298 11.644 29.9858 11.528 29.5458 11.296C29.1138 11.056 28.7858 10.692 28.5618 10.204C28.3378 9.716 28.2258 9.096 28.2258 8.344C28.2258 7.584 28.3378 6.964 28.5618 6.484C28.7858 5.996 29.1178 5.636 29.5578 5.404C29.9978 5.164 30.5458 5.044 31.2018 5.044C31.8018 5.044 32.3018 5.16 32.7018 5.392C33.1098 5.616 33.4178 5.96 33.6258 6.424C33.8338 6.888 33.9378 7.472 33.9378 8.176V8.656H29.5098C29.5258 9.104 29.5938 9.48 29.7138 9.784C29.8338 10.08 30.0138 10.3 30.2538 10.444C30.5018 10.58 30.8138 10.648 31.1898 10.648C31.4218 10.648 31.6298 10.62 31.8138 10.564C31.9978 10.5 32.1538 10.412 32.2818 10.3C32.4098 10.18 32.5098 10.04 32.5818 9.88C32.6538 9.712 32.6898 9.524 32.6898 9.316H33.9138C33.9138 9.692 33.8498 10.024 33.7218 10.312C33.5938 10.6 33.4058 10.844 33.1578 11.044C32.9178 11.236 32.6298 11.384 32.2938 11.488C31.9578 11.592 31.5858 11.644 31.1778 11.644ZM29.5338 7.744H32.6298C32.6298 7.432 32.5938 7.172 32.5218 6.964C32.4578 6.748 32.3618 6.572 32.2338 6.436C32.1058 6.3 31.9538 6.204 31.7778 6.148C31.6018 6.084 31.4018 6.052 31.1778 6.052C30.8418 6.052 30.5538 6.112 30.3138 6.232C30.0818 6.352 29.9018 6.54 29.7738 6.796C29.6458 7.044 29.5658 7.36 29.5338 7.744ZM35.2063 13.576V5.188H36.2263L36.3343 6.052H36.4183C36.6343 5.716 36.9103 5.464 37.2463 5.296C37.5823 5.128 37.9583 5.044 38.3743 5.044C38.8943 5.044 39.3383 5.16 39.7063 5.392C40.0823 5.624 40.3703 5.984 40.5703 6.472C40.7703 6.96 40.8703 7.592 40.8703 8.368C40.8703 9.12 40.7663 9.74 40.5583 10.228C40.3583 10.708 40.0743 11.064 39.7063 11.296C39.3383 11.528 38.9143 11.644 38.4343 11.644C38.1543 11.644 37.8943 11.612 37.6543 11.548C37.4143 11.484 37.1983 11.384 37.0063 11.248C36.8223 11.112 36.6623 10.94 36.5263 10.732H36.4543V13.576H35.2063ZM38.0023 10.564C38.3783 10.564 38.6823 10.492 38.9143 10.348C39.1463 10.196 39.3143 9.964 39.4183 9.652C39.5303 9.34 39.5863 8.944 39.5863 8.464V8.248C39.5863 7.744 39.5303 7.336 39.4183 7.024C39.3063 6.712 39.1343 6.484 38.9023 6.34C38.6783 6.196 38.3863 6.124 38.0263 6.124C37.6583 6.124 37.3583 6.208 37.1263 6.376C36.8943 6.536 36.7223 6.776 36.6103 7.096C36.5063 7.416 36.4543 7.804 36.4543 8.26V8.428C36.4543 8.804 36.4903 9.128 36.5623 9.4C36.6343 9.672 36.7383 9.896 36.8743 10.072C37.0103 10.24 37.1743 10.364 37.3663 10.444C37.5583 10.524 37.7703 10.564 38.0023 10.564ZM43.7276 11.644C43.3676 11.644 43.0836 11.576 42.8756 11.44C42.6756 11.296 42.5316 11.116 42.4436 10.9C42.3636 10.676 42.3236 10.44 42.3236 10.192V6.22H41.5316V5.188H42.3476L42.5756 3.424H43.5716V5.188H44.7116V6.22H43.5716V10.048C43.5716 10.232 43.6116 10.372 43.6916 10.468C43.7716 10.564 43.9036 10.612 44.0876 10.612H44.7116V11.452C44.6316 11.484 44.5316 11.512 44.4116 11.536C44.2996 11.568 44.1836 11.592 44.0636 11.608C43.9436 11.632 43.8316 11.644 43.7276 11.644Z" fill="#005AFF"/>
+      </svg>
+    </div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#flow">How it works</a>
+        <a href="#get">Get updates</a>
+      </div>
+      <div class="status-pill"><span class="dot"></span> Coming to iOS · 2026</div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <span class="eyebrow">Save from anywhere, find it here</span>
+    <h1>Every browser loses track.<br>Kept <span class="accent">never</span> does.</h1>
+    <p class="hero-sub">Multiple browsers, multiple bookmark folders, and you can never remember which one had the sweater on sale. Kept doesn't care where you found it. Tap once, and it's in one place, every time.</p>
+    <div class="hero-cta">
+      <a href="#get" class="btn-primary">Get updates</a>
+      <a href="#flow" class="btn-ghost">See how it works</a>
+    </div>
+  </section>
+
+  <section class="section-head" id="flow">
+    <span class="eyebrow">1 click and it's kept</span>
+    <h2>How it works</h2>
+  </section>
+
+  <div class="row">
+    <div class="row-num">01</div>
+    <div>
+      <div class="row-title">Found it? Kept it.</div>
+      <div class="row-desc">The sweater. The flight. The recipe. You saw it once, you copy the link, that's enough.</div>
+      <div class="row-tag">Any browser</div>
+    </div>
+    <div class="row-media">
+      <div class="kf" role="img" aria-label="A link being selected and copied in a browser address bar">
+        <div class="kf-screen">
+          <div class="kf-main">
+            <div class="kf-browser">
+              <div class="kf-urlbar">
+                <svg class="kf-lock" viewBox="0 0 24 24" fill="none" stroke="#bac0c9" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                <span class="kf-url">zara.com/sweater<i class="kf-sel"></i></span>
+              </div>
+              <div class="kf-page">
+                <div class="kf-hero"></div>
+                <div class="kf-line w60"></div>
+                <div class="kf-line w40"></div>
+              </div>
+            </div>
+            <div class="kf-copied">
+              <svg class="kf-ico" viewBox="0 0 24 24" fill="none" stroke="#f2f4f8" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+              <span class="kf-tag">Link copied</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="row-num">02</div>
+    <div>
+      <div class="row-title">One tap. No folder.</div>
+      <div class="row-desc">Open Kept, tap once. It lands at the top of your stream, tagged and ready to find.</div>
+      <div class="row-tag">Tap, not hold</div>
+    </div>
+    <div class="row-media">
+      <div class="kf" role="img" aria-label="Tapping Keep it in the Kept app, and the link landing at the top of the list">
+        <div class="kf-screen">
+          <div class="kf-main">
+            <div class="kf-date"><span class="kf-overline">Today</span></div>
+            <div class="kf-stack">
+              <div class="kf-existing">
+                <div class="kf-card">
+                  <div class="kf-thumb kf-thumb--read"></div>
+                  <div class="kf-body">
+                    <div class="kf-title-row">
+                      <span class="kf-h3">The case for slow tools</span>
+                      <svg class="kf-plus" viewBox="0 0 24 24" fill="none" stroke="#bac0c9" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    </div>
+                    <div class="kf-meta">
+                      <span class="kf-chip"><span class="kf-tag">Read</span></span>
+                      <span class="kf-domain">newyorker.com</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="kf-card">
+                  <div class="kf-thumb kf-thumb--flight"></div>
+                  <div class="kf-body">
+                    <div class="kf-title-row">
+                      <span class="kf-h3">Lisbon, Oct 14</span>
+                      <svg class="kf-plus" viewBox="0 0 24 24" fill="none" stroke="#bac0c9" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    </div>
+                    <div class="kf-meta">
+                      <span class="kf-chip"><span class="kf-tag">Travel</span></span>
+                      <span class="kf-domain">tap.pt</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="kf-landing">
+                <div class="kf-card">
+                  <div class="kf-thumb kf-thumb--sweater"></div>
+                  <div class="kf-body">
+                    <div class="kf-title-row">
+                      <span class="kf-h3">Merino wool sweater</span>
+                      <svg class="kf-plus" viewBox="0 0 24 24" fill="none" stroke="#bac0c9" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    </div>
+                    <div class="kf-meta">
+                      <span class="kf-chip"><span class="kf-tag">Wishlist</span></span>
+                      <span class="kf-domain">zara.com</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="kf-touchbar">
+            <div class="kf-btn kf-btn--primary kf-btn--tapped">
+              <svg class="kf-ico" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+              <span class="kf-btn-label">Keep it</span>
+              <span class="kf-ripple"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="row-num">03</div>
+    <div>
+      <div class="row-title">Find it in seconds.</div>
+      <div class="row-desc">Search, scroll, or filter by tag. It's not lost in a browser you forgot you used.</div>
+      <div class="row-tag">Plain words</div>
+    </div>
+    <div class="row-media">
+      <div class="kf" role="img" aria-label="Searching Kept with a plain description, and the saved link appearing">
+        <div class="kf-screen">
+          <div class="kf-main kf-main--stack">
+            <div class="kf-date"><span class="kf-overline">What are you looking for?</span></div>
+            <div class="kf-fill">
+              <div class="kf-find">
+                <div class="kf-search">
+                  <svg class="kf-ico" viewBox="0 0 24 24" fill="none" stroke="#bac0c9" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <span class="kf-query">that blue sweater on sale</span>
+                  <span class="kf-caret"></span>
+                </div>
+                <div class="kf-tagrow">
+                  <span class="kf-tagpill"><span class="kf-tag">Wool</span><svg class="kf-x" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+                  <span class="kf-tagpill"><span class="kf-tag">Knitwear</span><svg class="kf-x" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+                  <span class="kf-tagpill"><span class="kf-tag">Blue</span><svg class="kf-x" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+                  <span class="kf-tagpill"><span class="kf-tag">Wishlist</span><svg class="kf-x" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+                  <span class="kf-tagpill"><span class="kf-tag">On sale</span><svg class="kf-x" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+                </div>
+              </div>
+              <div style="height:21px"></div>
+              <div class="kf-count-line"><span class="kf-overline">1 match</span></div>
+              <div class="kf-result">
+                <div class="kf-card">
+                  <div class="kf-thumb kf-thumb--sweater"></div>
+                  <div class="kf-body">
+                    <div class="kf-title-row"><span class="kf-h3">Merino wool sweater</span></div>
+                    <div class="kf-meta">
+                      <span class="kf-chip"><span class="kf-tag">Wishlist</span></span>
+                      <span class="kf-domain">zara.com</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="closing" id="get">
+    <div class="lockup">kept<span>. never lost.</span></div>
+    <p class="closing-sub">Get an email the moment Kept launches on iOS.</p>
+    <form class="signup-form" id="signupForm">
+      <input type="email" id="signupEmail" class="signup-input" placeholder="you@email.com" required>
+      <button type="submit" class="btn-primary">Get updates</button>
+    </form>
+    <p class="signup-status" id="signupStatus"></p>
+  </section>
+
+  <footer>
+    <span>© 2026 Kept</span>
+  </footer>
+
+</div>
+
+<script>
+const SUPABASE_URL = 'https://ufcctfxzfqfbjnhcfluw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_HHYwg6F-ZYCdkh0CfhKJXA_BD7V_1eR';
+
+document.getElementById('signupForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const emailInput = document.getElementById('signupEmail');
+  const status = document.getElementById('signupStatus');
+  const btn = this.querySelector('button');
+  const email = emailInput.value.trim();
+  if (!email) return;
+
+  btn.disabled = true;
+  status.textContent = 'Saving…';
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/signups`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify({ email })
+    });
+
+    if (res.ok) {
+      status.textContent = "You're on the list.";
+      emailInput.value = '';
+      emailInput.disabled = true;
+      btn.textContent = 'Added';
+    } else if (res.status === 409) {
+      status.textContent = "You're already on the list.";
+      btn.disabled = false;
+    } else {
+      status.textContent = 'Something went wrong, try again.';
+      btn.disabled = false;
+    }
+  } catch (err) {
+    status.textContent = 'Something went wrong, try again.';
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
